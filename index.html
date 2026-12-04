@@ -56,12 +56,44 @@ button:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
 .bitti{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:28px 20px;text-align:center}
 .bitti h2{margin:0 0 8px;font-size:24px}
 .bitti p{margin:0;color:var(--soluk)}
+.sekmeler{display:flex;gap:6px;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:4px}
+.sekmeler button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px;color:var(--soluk);font-weight:600}
+.sekmeler button[aria-selected="true"]{background:var(--vurgu);color:var(--bg)}
+#gSahne{cursor:pointer}
+#gSahne:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
+.gOn{padding:18px 16px 0;gap:10px;overflow-y:auto}
+.gOn .ipucu{margin-top:auto}
+.gAd{font-size:26px;font-weight:700;line-height:1.2}
+.gTr{color:var(--soluk);font-size:15px;margin-top:-6px}
+.formul{display:flex;flex-direction:column;gap:4px;background:var(--yuzey);border-radius:10px;padding:10px 12px;font:600 14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cizgi svg{display:block;width:100%;height:auto}
+.cizgi .eksen{stroke:var(--soluk);stroke-width:2}
+.cizgi .eksen-ok{fill:var(--soluk)}
+.cizgi .simdi{stroke:var(--yazi);stroke-width:2}
+.cizgi .nokta{fill:var(--vurgu)}
+.cizgi .cubuk{fill:var(--vurgu);opacity:.85}
+.cizgi .sinir{stroke:var(--uyari);stroke-width:2;stroke-dasharray:4 4}
+.cizgi .aralik{fill:none;stroke:var(--soluk);stroke-width:2}
+.cizgi .etiket{fill:var(--soluk);font-size:12px}
+.ozet{font-size:18px;line-height:1.45}
+.ozet b,#gNeZaman b,#gDikkat b{color:var(--vurgu)}
+.harita{width:100%;border-collapse:collapse;font-size:12px}
+.harita th,.harita td{border:1px solid var(--cizgi);padding:6px 3px;text-align:center;vertical-align:middle}
+.harita th{color:var(--soluk);font-weight:600;font-size:11px}
+.harita td{background:var(--yuzey)}
+.ornekler{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ornekler li{display:grid;grid-template-columns:18px 1fr;column-gap:6px;background:var(--yuzey);border-radius:10px;padding:8px 10px}
+.ornekler .isaret{grid-row:span 2;font-weight:700;color:var(--vurgu)}
+.ornekler .ceviri{color:var(--soluk)}
+.sinaBag{align-self:center;color:var(--vurgu);font-size:14px;text-decoration:none;padding:2px 8px}
+.sinaDugme{display:inline-block;margin-top:14px;background:var(--vurgu);color:var(--bg);border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.kart,.cubuk i{transition:none}}
 </style>
 </head>
 <body>
 <div class="sayfa">
   <header class="ust"><h1>Kelime Dünyam</h1><button class="kucuk" id="anahtarAc" type="button">Sahip girişi</button></header>
+  <nav class="sekmeler" role="tablist" aria-label="Bölümler"><button role="tab" id="sekmeGramer" type="button" aria-selected="true">Gramer</button><button role="tab" id="sekmeKelime" type="button" aria-selected="false">Kelime</button></nav>
   <div id="anahtarKutu" hidden>
     <p>Bu bölüm site sahibi içindir. Ziyaretçiysen anahtara gerek yok: tiklerin bu cihazda kendiliğinden saklanır. Sahip, GitHub erişim anahtarını (token) girerse tikleri bütün cihazlarında ortak olur.</p>
     <form id="anahtarForm"><input id="anahtarGiris" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub erişim anahtarı"><button type="submit">Kaydet</button></form>
@@ -88,20 +120,47 @@ button:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
         </span>
       </span>
     </button>
-    <div class="dugmeler" style="margin-top:12px">
-      <button id="onceki" type="button">← Önceki</button>
-      <button id="ogrendim" class="ana" type="button">Öğrendim ✓</button>
-      <button id="sonraki" type="button">Sonraki →</button>
+  </div>
+
+  <div id="gCalisma" hidden>
+    <div class="sahne" id="gSahne" role="button" tabindex="0" aria-label="Kartı çevir">
+      <div class="kart" id="gKart">
+        <div class="yuz on gOn">
+          <div class="gAd" id="gAd" lang="en"></div>
+          <div class="gTr" id="gTr"></div>
+          <div class="formul" id="gFormul" lang="en"></div>
+          <div class="cizgi" id="gCizgi"></div>
+          <div class="ozet" id="gOzet"></div>
+          <table class="harita" id="gHarita" lang="en"></table>
+          <span class="ipucu">çevirmek için dokun</span>
+        </div>
+        <div class="yuz arka">
+          <div><span class="etiket">Ne zaman?</span><div id="gNeZaman"></div></div>
+          <div id="gKelimeKutu"><span class="etiket">Zaman kelimeleri</span><div id="gKelimeler" lang="en"></div></div>
+          <div id="gOrnekKutu"><span class="etiket">Örnekler</span><ul class="ornekler" id="gOrnekler"></ul></div>
+          <div id="gDikkatKutu"><span class="etiket">Dikkat</span><div id="gDikkat"></div></div>
+        </div>
+      </div>
     </div>
   </div>
 
+  <div class="dugmeler" id="dugmeler" hidden>
+    <button id="onceki" type="button">← Önceki</button>
+    <button id="ogrendim" class="ana" type="button">Öğrendim ✓</button>
+    <button id="sonraki" type="button">Sonraki →</button>
+  </div>
+  <a class="sinaBag" id="sinaBag" href="#test" hidden>Kendini sına →</a>
+
   <div class="bitti" id="bitti" hidden>
     <h2>Hepsi bitti!</h2>
-    <p>Yeni parti için /kelime'ye "50 kelime daha ekle" de.</p>
+    <p id="bittiMetin"></p>
+    <a class="sinaDugme" id="bittiTest" href="#test" hidden>Kendini sına →</a>
   </div>
-</div>
 
+  <div id="test" hidden></div>
+</div>
 <script src="kuyruk.js"></script>
+<script src="gramer.js"></script>
 <script>
 (function(){
 "use strict";
@@ -110,7 +169,10 @@ var $=function(id){return document.getElementById(id)};
 /* ---------- Veri ---------- */
 var REPO="ozkanuysal/kelime-dunyam", DAL="tikler", API="https://api.github.com/repos/"+REPO+"/contents/tikler.json";
 var ANAHTAR="kelime-anahtar", YEREL="kelime-tikler-yerel";
-var kelimeler=[], tikler={}, tikSha=null, hazir=false, yaziyor=false, sonOkuma=0, simdiki=null;
+var tikler={}, tikSha=null, yaziyor=false, sonOkuma=0;
+// İki bölümün ayrı kart listesi ve o an gösterilen kartı var; tikler ortak (gramer kimlikleri g- ile başlar).
+var B={kelime:{liste:[],simdiki:null,hazir:false},gramer:{liste:[],simdiki:null,hazir:false}};
+var sorular=[], gorunum=Gramer.bolum(location.hash);
 function notYaz(t){$("not").textContent=t;$("not").hidden=!t}
 function anahtar(){try{return localStorage.getItem(ANAHTAR)||""}catch(e){return ""}}
 var yerel={};
@@ -120,7 +182,7 @@ function basliklar(){var h={"Accept":"application/vnd.github+json"},a=anahtar();
 function coz(b64){return JSON.parse(decodeURIComponent(escape(atob(String(b64).replace(/\s/g,"")))))}
 function kodla(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o,null,1)+"\n")))}
 
-// Kelimeler: sitedeki kelimeler.json. Tikler: reponun "tikler" dalındaki tikler.json (GitHub API ile okunur ve yazılır).
+// Kartlar: sitedeki kelimeler.json ve gramer.json. Tikler: reponun "tikler" dalındaki tikler.json (GitHub API ile okunur ve yazılır).
 function tikleriGetir(){
   return fetch(API+"?ref="+DAL,{headers:basliklar(),cache:"no-store"}).then(function(r){
     if(!r.ok)throw new Error(String(r.status));return r.json();
@@ -132,58 +194,132 @@ function tikHatasi(e){
     :k==="403"||k==="429"?"GitHub şu an tikleri vermiyor (istek sınırı). Biraz sonra yeniden dene."
     :"Tikler okunamadı. Bağlantını kontrol et.");
 }
-fetch("kelimeler.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json()}).then(function(v){
-  kelimeler=Kuyruk.karistir(v.kelimeler||[],Math.random);hazir=true;goster(null,1);
-}).catch(function(){notYaz("Kelimeler yüklenemedi. Sayfayı yenile.");$("konum").textContent=""});
-if(anahtar())tikleriGetir().then(function(){if(hazir)goster(simdiki&&simdiki.id,0)},tikHatasi);
+function jsonGetir(ad){return fetch(ad,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json()})}
+jsonGetir("kelimeler.json").then(function(v){
+  B.kelime.liste=Kuyruk.karistir(v.kelimeler||[],Math.random);B.kelime.hazir=true;sec("kelime",null,0);ciz();
+}).catch(function(){notYaz("Kelimeler yüklenemedi. Sayfayı yenile.");if(gorunum==="kelime")$("konum").textContent=""});
+jsonGetir("gramer.json").then(function(v){
+  B.gramer.liste=(v.kartlar||[]).slice();sorular=v.sorular||[];B.gramer.hazir=true;sec("gramer",null,0);ciz();
+}).catch(function(){notYaz("Gramer kartları yüklenemedi. Sayfayı yenile.");if(gorunum!=="kelime")$("konum").textContent=""});
+if(anahtar())tikleriGetir().then(yenile,tikHatasi);
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"&&anahtar()&&!yaziyor&&Date.now()-sonOkuma>90000)
-    tikleriGetir().then(function(){if(hazir)goster(simdiki&&simdiki.id,0)},function(){});
+    tikleriGetir().then(yenile,function(){});
 });
 
-/* ---------- Kart ---------- */
-function onYuzeDon(){
-  var k=$("kart");if(!k.classList.contains("cevrik"))return;
-  k.style.transition="none";k.classList.remove("cevrik");void k.offsetWidth;k.style.transition="";
+/* ---------- Bölümler ---------- */
+function kartBolumu(){return gorunum==="kelime"?"kelime":"gramer"}
+// yon 0: aynı kartta kal (hâlâ öğrenilmemişse), değilse sıradakine geç
+function sec(b,id,yon){
+  var t=aktif(),L=B[b].liste,s;
+  if(yon===0){var ayni=L.filter(function(k){return k.id===id&&!t[k.id]})[0];s=ayni||Kuyruk.siradaki(L,t,id,1)}
+  else s=Kuyruk.siradaki(L,t,id,yon);
+  B[b].simdiki=s;
 }
-// yon 0: aynı kelimede kal (hâlâ öğrenilmemişse), değilse sıradakine geç
-function goster(id,yon){
-  var t=aktif(),s;
-  if(yon===0){var ayni=kelimeler.filter(function(k){return k.id===id&&!t[k.id]})[0];s=ayni||Kuyruk.siradaki(kelimeler,t,id,1)}
-  else s=Kuyruk.siradaki(kelimeler,t,id,yon);
-  var p=Kuyruk.ilerleme(kelimeler,t);
+function yenile(){["kelime","gramer"].forEach(function(b){if(B[b].hazir)sec(b,B[b].simdiki&&B[b].simdiki.id,0)});ciz()}
+window.addEventListener("hashchange",function(){gorunum=Gramer.bolum(location.hash);ciz()});
+$("sekmeGramer").addEventListener("click",function(){location.hash="gramer"});
+$("sekmeKelime").addEventListener("click",function(){location.hash="kelime"});
+
+function ciz(){
+  var b=kartBolumu(),st=B[b];
+  $("sekmeGramer").setAttribute("aria-selected",String(b==="gramer"));
+  $("sekmeKelime").setAttribute("aria-selected",String(b==="kelime"));
+  ["calisma","gCalisma","dugmeler","sinaBag","bitti"].forEach(function(i){$(i).hidden=true});
+  $("test").hidden=gorunum!=="test";
+  if(gorunum==="test")return;
+  if(!st.hazir){$("konum").textContent="Yükleniyor…";$("ogrenilen").textContent="";$("dolu").style.width="0%";return}
+  var t=aktif(),s=st.simdiki,p=Kuyruk.ilerleme(st.liste,t);
   $("ogrenilen").textContent=p.ogrenilen+" öğrenildi ✓";
   $("dolu").style.width=(p.toplam?Math.round(100*p.ogrenilen/p.toplam):0)+"%";
-  simdiki=s;
-  $("calisma").hidden=!s;$("bitti").hidden=!!s||!p.toplam;
-  if(!s){$("konum").textContent=p.toplam?"":"Henüz kelime yok.";return}
-  $("konum").textContent="Kelime "+s.sira+" / "+p.toplam;
-  if((s.id!==$("kelime").dataset.id))onYuzeDon();
+  if(!s){
+    $("bitti").hidden=!p.toplam;
+    $("bittiMetin").textContent=b==="kelime"?"Yeni parti için /kelime'ye \"50 kelime daha ekle\" de.":"Bütün gramer kartlarını öğrendin. Şimdi kendini sına.";
+    $("bittiTest").hidden=b!=="gramer";
+    $("konum").textContent=p.toplam?"":b==="kelime"?"Henüz kelime yok.":"Henüz kart yok.";
+    return;
+  }
+  $("dugmeler").hidden=false;$("sinaBag").hidden=b!=="gramer";
+  $("konum").textContent=(b==="kelime"?"Kelime ":"Kart ")+s.sira+" / "+p.toplam;
+  if(b==="kelime"){$("calisma").hidden=false;kelimeCiz(s,t)}else{$("gCalisma").hidden=false;gramerCiz(s)}
+}
+
+/* ---------- Kart ---------- */
+function onYuzeDon(k){
+  if(!k.classList.contains("cevrik"))return;
+  k.style.transition="none";k.classList.remove("cevrik");void k.offsetWidth;k.style.transition="";
+}
+// "**" arası kalın; metin HTML olarak basılmaz
+function kalin(el,metin){
+  el.textContent="";
+  Kuyruk.hikayeParcalari(metin).forEach(function(p){
+    if(p.kalin){var b=document.createElement("b");b.textContent=p.metin;el.appendChild(b)}
+    else el.appendChild(document.createTextNode(p.metin));
+  });
+}
+function kelimeCiz(s,t){
+  if(s.id!==$("kelime").dataset.id)onYuzeDon($("kart"));
   $("kelime").dataset.id=s.id;
   var img=$("resim");img.hidden=false;img.alt=s.en;img.src=s.resim;
   $("kelime").textContent=s.en;
   $("tr").textContent=s.tr;
-  var h=$("hikaye");h.textContent="";
-  Kuyruk.hikayeParcalari(s.hikaye||"").forEach(function(p){
-    if(p.kalin){var b=document.createElement("b");b.textContent=p.metin;h.appendChild(b)}
-    else h.appendChild(document.createTextNode(p.metin));
-  });
+  kalin($("hikaye"),s.hikaye||"");
   $("ornekEn").textContent=s.ornek_en;$("ornekTr").textContent=s.ornek_tr;
-  var sonraki=Kuyruk.siradaki(kelimeler,t,s.id,1);
+  var sonraki=Kuyruk.siradaki(B.kelime.liste,t,s.id,1);
   if(sonraki&&sonraki.id!==s.id)new Image().src=sonraki.resim;
+}
+function gramerCiz(s){
+  var k=$("gKart");
+  if(k.dataset.id!==s.id){onYuzeDon(k);k.querySelector(".arka").scrollTop=0;k.querySelector(".on").scrollTop=0}
+  k.dataset.id=s.id;
+  $("gAd").textContent=s.ad;$("gTr").textContent=s.tr;
+  var f=$("gFormul");f.textContent="";
+  (s.formul||[]).forEach(function(x){var d=document.createElement("span");d.textContent=x;f.appendChild(d)});
+  f.hidden=!f.childNodes.length;
+  $("gCizgi").innerHTML=Gramer.cizgiSvg(s.cizgi);$("gCizgi").hidden=!s.cizgi; // cizgiSvg veriden yalnızca sayı alır
+  kalin($("gOzet"),s.tur==="kural"?s.ozet||"":"");$("gOzet").hidden=s.tur!=="kural";
+  haritaCiz(s.tur==="harita");
+  kalin($("gNeZaman"),s.ne_zaman||"");
+  $("gKelimeler").textContent=(s.kelimeler||[]).join(" · ");$("gKelimeKutu").hidden=!(s.kelimeler||[]).length;
+  var ul=$("gOrnekler");ul.textContent="";
+  (s.ornekler||[]).forEach(function(o){
+    var li=document.createElement("li"),i=document.createElement("span"),en=document.createElement("b"),tr=document.createElement("span");
+    i.className="isaret";i.textContent=o.tip==="-"?"−":o.tip;
+    en.textContent=o.en;en.lang="en";tr.className="ceviri";tr.textContent=o.tr;
+    li.appendChild(i);li.appendChild(en);li.appendChild(tr);ul.appendChild(li);
+  });
+  $("gOrnekKutu").hidden=!ul.childNodes.length;
+  kalin($("gDikkat"),s.dikkat||"");$("gDikkatKutu").hidden=!s.dikkat;
+}
+// Harita: 12 zaman kartı satır satır üçer hücre; hücrede Türkçe karşılık, adı başlıkta
+function haritaCiz(goster){
+  var tb=$("gHarita");tb.hidden=!goster;if(!goster||tb.dataset.dolu)return;
+  var z=B.gramer.liste.filter(function(k){return k.tur==="zaman"}).sort(function(a,b){return a.sira-b.sira});
+  function hucre(tag,metin,baslik){var h=document.createElement(tag);h.textContent=metin;if(baslik)h.title=baslik;return h}
+  var ust=document.createElement("tr");ust.appendChild(hucre("th",""));
+  ["Present","Past","Future"].forEach(function(s){ust.appendChild(hucre("th",s))});tb.appendChild(ust);
+  ["Simple","Continuous","Perfect","Perfect Continuous"].forEach(function(ad,i){
+    var tr=document.createElement("tr");tr.appendChild(hucre("th",ad));
+    for(var j=0;j<3;j++){var k=z[i*3+j];tr.appendChild(hucre("td",k?String(k.tr).split(" · ").pop():"",k&&k.ad))}
+    tb.appendChild(tr);
+  });
+  tb.dataset.dolu="1";
 }
 $("resim").addEventListener("error",function(){this.hidden=true});
 $("sahne").addEventListener("click",function(){$("kart").classList.toggle("cevrik")});
-$("onceki").addEventListener("click",function(){if(simdiki)goster(simdiki.id,-1)});
-$("sonraki").addEventListener("click",function(){if(simdiki)goster(simdiki.id,1)});
-$("ogrendim").addEventListener("click",function(){if(simdiki)isaretle(simdiki.id)});
+$("gSahne").addEventListener("click",function(){$("gKart").classList.toggle("cevrik")});
+$("gSahne").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("gKart").classList.toggle("cevrik")}});
+function git(yon){var b=kartBolumu();if(B[b].simdiki){sec(b,B[b].simdiki.id,yon);ciz()}}
+$("onceki").addEventListener("click",function(){git(-1)});
+$("sonraki").addEventListener("click",function(){git(1)});
+$("ogrendim").addEventListener("click",function(){var b=kartBolumu();if(B[b].simdiki)isaretle(b,B[b].simdiki.id)});
 
 function dugmeler(acik){["onceki","ogrendim","sonraki"].forEach(function(i){$(i).disabled=!acik})}
-function isaretle(id){
+function isaretle(b,id){
   if(!anahtar()){
     yerel[id]=true;
     try{localStorage.setItem(YEREL,JSON.stringify(yerel));notYaz("")}catch(e){notYaz("Bu tarayıcı tikleri saklayamıyor. Gizli sekmedeysen normal sekmede aç.")}
-    goster(id,1);return;
+    sec(b,id,1);ciz();return;
   }
   if(yaziyor)return;
   yaziyor=true;dugmeler(false);
@@ -198,7 +334,7 @@ function isaretle(id){
     },
     bekle:function(){return new Promise(function(c){setTimeout(c,1000)})},
     deneme:3
-  }).then(function(d){tikler=d.tikler;tikSha=d.sha;sonOkuma=Date.now();notYaz("");goster(id,1)},function(e){
+  }).then(function(d){tikler=d.tikler;tikSha=d.sha;sonOkuma=Date.now();notYaz("");sec(b,id,1);ciz()},function(e){
     var k=e&&e.message;
     notYaz(k==="409"?"Tik kaydedilemedi: başka bir cihaz aynı anda yazıyor. Birkaç saniye sonra yeniden dene."
       :k==="401"||k==="403"||k==="404"?"Tik kaydedilemedi: anahtar geçersiz ya da bu repoya yazma yetkisi yok."
@@ -219,7 +355,7 @@ $("anahtarForm").addEventListener("submit",function(e){
   try{localStorage.setItem(ANAHTAR,a)}catch(x){$("anahtarDurum").textContent="Bu tarayıcı anahtarı saklayamıyor.";return}
   $("anahtarGiris").value="";anahtarDurum();$("anahtarDurum").textContent="Anahtar sınanıyor…";
   tikleriGetir().then(function(){
-    notYaz("");if(hazir)goster(simdiki&&simdiki.id,0);
+    notYaz("");yenile();
     // okuma yetkisi yetmez: public repoyu her anahtar okuyabilir; yazma yetkisine ayrıca bak
     return fetch("https://api.github.com/repos/"+REPO,{headers:basliklar(),cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(j){
       $("anahtarDurum").textContent=Kuyruk.yazabilir(j)?"Anahtar kaydedildi. Tik atabilirsin."
@@ -230,8 +366,9 @@ $("anahtarForm").addEventListener("submit",function(e){
     else $("anahtarDurum").textContent="Anahtar kaydedildi ama şu an sınanamadı.";
   });
 });
-$("anahtarSil").addEventListener("click",function(){try{localStorage.removeItem(ANAHTAR)}catch(x){}notYaz("");anahtarDurum();if(hazir)goster(simdiki&&simdiki.id,0)});
+$("anahtarSil").addEventListener("click",function(){try{localStorage.removeItem(ANAHTAR)}catch(x){}notYaz("");anahtarDurum();yenile()});
 anahtarDurum();
+ciz();
 })();
 </script>
 </body>
