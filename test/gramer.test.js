@@ -63,3 +63,40 @@ test("sonuc: cevapsız soru yanlış, secilen null", () => {
   assert.equal(r.yanlislar.length, 1);
   assert.equal(r.yanlislar[0].secilen, null);
 });
+
+const { cizgiSvg } = require("../gramer.js");
+const say = (s, sinif) => (s.match(new RegExp('class="' + sinif + '"', "g")) || []).length;
+
+test("cizgiSvg: null boş", () => {
+  assert.equal(cizgiSvg(null), "");
+});
+
+test("cizgiSvg: eksen ve etiketler her zaman", () => {
+  const s = cizgiSvg({});
+  assert.match(s, /^<svg/);
+  assert.ok(s.includes('viewBox="0 0 300 80"'));
+  for (const e of ["geçmiş", "şimdi", "gelecek"]) assert.ok(s.includes(e), e);
+});
+
+test("cizgiSvg: öğe sayıları", () => {
+  const s = cizgiSvg({ noktalar: [10, 30, 70], cubuk: [40, 60], sinir: 80, aralik: [20, 50] });
+  assert.equal(say(s, "nokta"), 3);
+  assert.equal(say(s, "cubuk"), 1);
+  assert.equal(say(s, "sinir"), 1);
+  assert.equal(say(s, "aralik"), 1);
+});
+
+test("cizgiSvg: sayı olmayan değer sızmaz", () => {
+  const s = cizgiSvg({ noktalar: ["<script>alert(1)</script>", 20], sinir: "x\" onload=\"y", cubuk: ["a", 5] });
+  assert.ok(!s.includes("<script"));
+  assert.ok(!s.includes("onload"));
+  assert.equal(say(s, "nokta"), 1);
+  assert.equal(say(s, "sinir"), 0);
+  assert.equal(say(s, "cubuk"), 0);
+});
+
+test("cizgiSvg: aralık dışı kırpılır", () => {
+  const s = cizgiSvg({ noktalar: [-50, 500] });
+  assert.equal(say(s, "nokta"), 2);
+  assert.ok(!/NaN|-\d/.test(s.replace(/stroke-dasharray="[^"]*"/g, "")));
+});
