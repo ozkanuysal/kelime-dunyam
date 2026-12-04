@@ -115,3 +115,7 @@ test("karistir: sırayı rastgele sayıya göre değiştirir", () => {
   assert.deepEqual(k.slice().sort((x, y) => x.sira - y.sira).map((x) => x.id), ["b", "c", "a"]);
   assert.equal(siradaki(k, {}, null, 1).id, "b");
 });
+
+test("ilerleme: g- önekli gramer tikleri kelime sayımına girmez", () => {
+  assert.deepEqual(ilerleme(K, { "g-present-simple": true }), { ogrenilen: 0, toplam: 3 });
+});
