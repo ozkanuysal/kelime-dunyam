@@ -87,6 +87,21 @@ button:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
 .ornekler .ceviri{color:var(--soluk)}
 .sinaBag{align-self:center;color:var(--vurgu);font-size:14px;text-decoration:none;padding:2px 8px}
 .sinaDugme{display:inline-block;margin-top:14px;background:var(--vurgu);color:var(--bg);border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none}
+.soruKutu,.sonucKutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.soru{margin:0;font-size:20px;font-weight:600;line-height:1.5}
+.bosluk{display:inline-block;min-width:64px;border-bottom:2px solid var(--vurgu);color:var(--vurgu);text-align:center}
+.siklar{display:grid;gap:8px}
+.siklar button{padding:12px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--yuzey);font-size:16px;text-align:left}
+.siklar button:disabled{cursor:default}
+.siklar .dogru{border-color:#5fd39a;background:#5fd39a26;color:#5fd39a;font-weight:700}
+.siklar .yanlis{border-color:var(--uyari);background:#ffb4a826;color:var(--uyari)}
+.aciklama{margin:0;background:var(--yuzey);border-radius:10px;padding:10px 12px;font-size:15px}
+#sonrakiSoru,#yenidenBasla{padding:12px;border-radius:12px;border:0;background:var(--vurgu);color:var(--bg);font-weight:700;font-size:16px}
+.sonucKutu h2{margin:0;font-size:34px;text-align:center}
+.sonucKutu p{margin:0;text-align:center;color:var(--soluk)}
+.yanlislar{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.yanlislar span{display:block}
+.yanlislar .soluk{color:var(--soluk);font-size:14px}
 @media (prefers-reduced-motion:reduce){.kart,.cubuk i{transition:none}}
 </style>
 </head>
@@ -157,7 +172,21 @@ button:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
     <a class="sinaDugme" id="bittiTest" href="#test" hidden>Kendini sına →</a>
   </div>
 
-  <div id="test" hidden></div>
+  <div id="test" hidden>
+    <div class="soruKutu" id="soruKutu">
+      <p class="soru" id="soruMetin" lang="en"></p>
+      <div class="siklar" id="siklar"></div>
+      <p class="aciklama" id="aciklama" hidden></p>
+      <button id="sonrakiSoru" type="button" hidden>Sonraki →</button>
+    </div>
+    <div class="sonucKutu" id="sonucKutu" hidden>
+      <h2 id="puan"></h2>
+      <p id="puanAlt"></p>
+      <ol class="yanlislar" id="yanlislar"></ol>
+      <button id="yenidenBasla" type="button">Yeniden başla</button>
+    </div>
+    <a class="sinaBag" href="#gramer" style="display:block;text-align:center;margin-top:12px">← Kartlara dön</a>
+  </div>
 </div>
 <script src="kuyruk.js"></script>
 <script src="gramer.js"></script>
@@ -227,7 +256,7 @@ function ciz(){
   $("sekmeKelime").setAttribute("aria-selected",String(b==="kelime"));
   ["calisma","gCalisma","dugmeler","sinaBag","bitti"].forEach(function(i){$(i).hidden=true});
   $("test").hidden=gorunum!=="test";
-  if(gorunum==="test")return;
+  if(gorunum==="test"){if(B.gramer.hazir){if(!T)testBaslat();testCiz()}else{$("konum").textContent="Yükleniyor…";$("test").hidden=true}return}
   if(!st.hazir){$("konum").textContent="Yükleniyor…";$("ogrenilen").textContent="";$("dolu").style.width="0%";return}
   var t=aktif(),s=st.simdiki,p=Kuyruk.ilerleme(st.liste,t);
   $("ogrenilen").textContent=p.ogrenilen+" öğrenildi ✓";
@@ -243,6 +272,49 @@ function ciz(){
   $("konum").textContent=(b==="kelime"?"Kelime ":"Kart ")+s.sira+" / "+p.toplam;
   if(b==="kelime"){$("calisma").hidden=false;kelimeCiz(s,t)}else{$("gCalisma").hidden=false;gramerCiz(s)}
 }
+
+/* ---------- Test ---------- */
+// T: {sorular: karışık sorular, cevaplar: seçilen şık sıraları, i: şimdiki soru}. Hiçbir yere kaydedilmez.
+var T=null;
+function testBaslat(){T={sorular:Gramer.testHazirla(sorular,Math.random),cevaplar:[],i:0}}
+function el(tag,sinif,metin){var e=document.createElement(tag);if(sinif)e.className=sinif;if(metin!==undefined)e.textContent=metin;return e}
+function testCiz(){
+  var n=T.sorular.length,bitti=T.i>=n,dogru=T.cevaplar.filter(function(c,j){return c===T.sorular[j].dogru}).length;
+  $("konum").textContent=bitti?"Test bitti":"Soru "+(T.i+1)+" / "+n;
+  $("ogrenilen").textContent=dogru+" doğru";
+  $("dolu").style.width=(n?Math.round(100*T.cevaplar.length/n):0)+"%";
+  $("soruKutu").hidden=bitti;$("sonucKutu").hidden=!bitti;
+  if(bitti){
+    var r=Gramer.sonuc(T.sorular,T.cevaplar),ol=$("yanlislar");
+    $("puan").textContent=r.dogru+" / "+r.toplam+" doğru";
+    $("puanAlt").textContent=r.yanlislar.length?"Yanlış yaptığın sorular:":"Hepsi doğru, tebrikler!";
+    ol.textContent="";ol.hidden=!r.yanlislar.length;
+    r.yanlislar.forEach(function(y){
+      var li=el("li");li.appendChild(el("b","",y.soru));li.lastChild.lang="en";
+      li.appendChild(el("span","soluk","Senin cevabın: "+(y.secilen===null?"-":y.secilen)));
+      li.appendChild(el("span","","Doğrusu: "+y.dogruSik));
+      li.appendChild(el("span","soluk",y.aciklama));
+      ol.appendChild(li);
+    });
+    return;
+  }
+  var s=T.sorular[T.i],c=T.cevaplar[T.i],cevapli=c!==undefined&&c!==null,parca=s.soru.split("___"),m=$("soruMetin");
+  m.textContent="";m.appendChild(document.createTextNode(parca[0]));
+  m.appendChild(el("span","bosluk",cevapli?s.siklar[s.dogru]:" "));m.appendChild(document.createTextNode(parca.slice(1).join("___")));
+  var kutu=$("siklar");kutu.textContent="";
+  s.siklar.forEach(function(sik,j){
+    var b=el("button","",sik);b.type="button";b.lang="en";b.disabled=cevapli;
+    if(cevapli&&j===s.dogru)b.className="dogru";else if(cevapli&&j===c)b.className="yanlis";
+    b.addEventListener("click",function(){cevapla(j)});kutu.appendChild(b);
+  });
+  $("aciklama").hidden=!cevapli;
+  if(cevapli)$("aciklama").textContent=(c===s.dogru?"Doğru! ":"Yanlış. Doğrusu: "+s.siklar[s.dogru]+". ")+s.aciklama;
+  $("sonrakiSoru").hidden=!cevapli;$("sonrakiSoru").textContent=T.i===n-1?"Sonucu gör →":"Sonraki →";
+}
+// İlk cevap sayılır; ikinci dokunuş bir şey değiştirmez.
+function cevapla(j){if(!T||T.i>=T.sorular.length)return;var c=T.cevaplar[T.i];if(c!==undefined&&c!==null)return;T.cevaplar[T.i]=j;testCiz()}
+$("sonrakiSoru").addEventListener("click",function(){T.i++;testCiz();window.scrollTo(0,0)});
+$("yenidenBasla").addEventListener("click",function(){testBaslat();testCiz();window.scrollTo(0,0)});
 
 /* ---------- Kart ---------- */
 function onYuzeDon(k){
