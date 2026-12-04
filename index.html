@@ -67,14 +67,14 @@ button:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
 .gTr{color:var(--soluk);font-size:15px;margin-top:-6px}
 .formul{display:flex;flex-direction:column;gap:4px;background:var(--yuzey);border-radius:10px;padding:10px 12px;font:600 14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .cizgi svg{display:block;width:100%;height:auto}
-.cizgi .eksen{stroke:var(--soluk);stroke-width:2}
-.cizgi .eksen-ok{fill:var(--soluk)}
-.cizgi .simdi{stroke:var(--yazi);stroke-width:2}
-.cizgi .nokta{fill:var(--vurgu)}
-.cizgi .cubuk{fill:var(--vurgu);opacity:.85}
-.cizgi .sinir{stroke:var(--uyari);stroke-width:2;stroke-dasharray:4 4}
-.cizgi .aralik{fill:none;stroke:var(--soluk);stroke-width:2}
-.cizgi .etiket{fill:var(--soluk);font-size:12px}
+.cizgi .c-eksen{stroke:var(--soluk);stroke-width:2}
+.cizgi .c-eksen-ok{fill:var(--soluk)}
+.cizgi .c-simdi{stroke:var(--yazi);stroke-width:2}
+.cizgi .c-nokta{fill:var(--vurgu)}
+.cizgi .c-cubuk{fill:var(--vurgu);opacity:.85}
+.cizgi .c-sinir{stroke:var(--uyari);stroke-width:2;stroke-dasharray:4 4}
+.cizgi .c-aralik{fill:none;stroke:var(--soluk);stroke-width:2}
+.cizgi .c-etiket{fill:var(--soluk);font-size:12px}
 .ozet{font-size:18px;line-height:1.45}
 .ozet b,#gNeZaman b,#gDikkat b{color:var(--vurgu)}
 .harita{width:100%;border-collapse:collapse;font-size:12px}
@@ -200,7 +200,7 @@ var REPO="ozkanuysal/kelime-dunyam", DAL="tikler", API="https://api.github.com/r
 var ANAHTAR="kelime-anahtar", YEREL="kelime-tikler-yerel";
 var tikler={}, tikSha=null, yaziyor=false, sonOkuma=0;
 // İki bölümün ayrı kart listesi ve o an gösterilen kartı var; tikler ortak (gramer kimlikleri g- ile başlar).
-var B={kelime:{liste:[],simdiki:null,hazir:false},gramer:{liste:[],simdiki:null,hazir:false}};
+var B={kelime:{liste:[],simdiki:null,hazir:false,hata:false},gramer:{liste:[],simdiki:null,hazir:false,hata:false}};
 var sorular=[], gorunum=Gramer.bolum(location.hash);
 function notYaz(t){$("not").textContent=t;$("not").hidden=!t}
 function anahtar(){try{return localStorage.getItem(ANAHTAR)||""}catch(e){return ""}}
@@ -226,10 +226,10 @@ function tikHatasi(e){
 function jsonGetir(ad){return fetch(ad,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json()})}
 jsonGetir("kelimeler.json").then(function(v){
   B.kelime.liste=Kuyruk.karistir(v.kelimeler||[],Math.random);B.kelime.hazir=true;sec("kelime",null,0);ciz();
-}).catch(function(){notYaz("Kelimeler yüklenemedi. Sayfayı yenile.");if(gorunum==="kelime")$("konum").textContent=""});
+},function(){B.kelime.hata=true;notYaz("Kelimeler yüklenemedi. Sayfayı yenile.");ciz()});
 jsonGetir("gramer.json").then(function(v){
   B.gramer.liste=(v.kartlar||[]).slice();sorular=v.sorular||[];B.gramer.hazir=true;sec("gramer",null,0);ciz();
-}).catch(function(){notYaz("Gramer kartları yüklenemedi. Sayfayı yenile.");if(gorunum!=="kelime")$("konum").textContent=""});
+},function(){B.gramer.hata=true;notYaz("Gramer kartları yüklenemedi. Sayfayı yenile.");ciz()});
 if(anahtar())tikleriGetir().then(yenile,tikHatasi);
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"&&anahtar()&&!yaziyor&&Date.now()-sonOkuma>90000)
@@ -246,7 +246,11 @@ function sec(b,id,yon){
   B[b].simdiki=s;
 }
 function yenile(){["kelime","gramer"].forEach(function(b){if(B[b].hazir)sec(b,B[b].simdiki&&B[b].simdiki.id,0)});ciz()}
-window.addEventListener("hashchange",function(){gorunum=Gramer.bolum(location.hash);ciz()});
+window.addEventListener("hashchange",function(){
+  gorunum=Gramer.bolum(location.hash);
+  if(gorunum!=="test"&&T&&T.i>=T.sorular.length)T=null; // biten test bir sonraki açılışta yeniden karışır
+  ciz();
+});
 $("sekmeGramer").addEventListener("click",function(){location.hash="gramer"});
 $("sekmeKelime").addEventListener("click",function(){location.hash="kelime"});
 
@@ -256,8 +260,8 @@ function ciz(){
   $("sekmeKelime").setAttribute("aria-selected",String(b==="kelime"));
   ["calisma","gCalisma","dugmeler","sinaBag","bitti"].forEach(function(i){$(i).hidden=true});
   $("test").hidden=gorunum!=="test";
-  if(gorunum==="test"){if(B.gramer.hazir){if(!T)testBaslat();testCiz()}else{$("konum").textContent="Yükleniyor…";$("test").hidden=true}return}
-  if(!st.hazir){$("konum").textContent="Yükleniyor…";$("ogrenilen").textContent="";$("dolu").style.width="0%";return}
+  if(gorunum==="test"){if(B.gramer.hazir){if(!T)testBaslat();testCiz()}else{$("konum").textContent=B.gramer.hata?"Yüklenemedi.":"Yükleniyor…";$("test").hidden=true}return}
+  if(!st.hazir){$("konum").textContent=st.hata?"Yüklenemedi.":"Yükleniyor…";$("ogrenilen").textContent="";$("dolu").style.width="0%";return}
   var t=aktif(),s=st.simdiki,p=Kuyruk.ilerleme(st.liste,t);
   $("ogrenilen").textContent=p.ogrenilen+" öğrenildi ✓";
   $("dolu").style.width=(p.toplam?Math.round(100*p.ogrenilen/p.toplam):0)+"%";

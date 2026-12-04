@@ -90,3 +90,16 @@ test("sorular: her soru var olan karta bağlı, her zaman kartı sınanıyor", (
 test("sorular: metinlerde < yok", () => {
   assert.ok(!JSON.stringify(S).includes("<"));
 });
+
+test("kartlar: çizgi verisi doğru biçimde", () => {
+  const sayi = v => typeof v === "number" && v >= 0 && v <= 100;
+  const ikili = d => Array.isArray(d) && d.length === 2 && d.every(sayi);
+  K.filter(k => k.cizgi).forEach(k => {
+    const c = k.cizgi;
+    for (const a of Object.keys(c)) assert.ok(["noktalar", "cubuk", "sinir", "aralik"].includes(a), k.id + " " + a);
+    if ("noktalar" in c) assert.ok(Array.isArray(c.noktalar) && c.noktalar.length > 0 && c.noktalar.every(sayi), k.id);
+    if ("cubuk" in c) assert.ok(ikili(c.cubuk), k.id);
+    if ("aralik" in c) assert.ok(ikili(c.aralik), k.id);
+    if ("sinir" in c) assert.ok(sayi(c.sinir), k.id);
+  });
+});

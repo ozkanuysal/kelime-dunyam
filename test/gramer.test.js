@@ -80,23 +80,38 @@ test("cizgiSvg: eksen ve etiketler her zaman", () => {
 
 test("cizgiSvg: öğe sayıları", () => {
   const s = cizgiSvg({ noktalar: [10, 30, 70], cubuk: [40, 60], sinir: 80, aralik: [20, 50] });
-  assert.equal(say(s, "nokta"), 3);
-  assert.equal(say(s, "cubuk"), 1);
-  assert.equal(say(s, "sinir"), 1);
-  assert.equal(say(s, "aralik"), 1);
+  assert.equal(say(s, "c-nokta"), 3);
+  assert.equal(say(s, "c-cubuk"), 1);
+  assert.equal(say(s, "c-sinir"), 1);
+  assert.equal(say(s, "c-aralik"), 1);
 });
 
 test("cizgiSvg: sayı olmayan değer sızmaz", () => {
   const s = cizgiSvg({ noktalar: ["<script>alert(1)</script>", 20], sinir: "x\" onload=\"y", cubuk: ["a", 5] });
   assert.ok(!s.includes("<script"));
   assert.ok(!s.includes("onload"));
-  assert.equal(say(s, "nokta"), 1);
-  assert.equal(say(s, "sinir"), 0);
-  assert.equal(say(s, "cubuk"), 0);
+  assert.equal(say(s, "c-nokta"), 1);
+  assert.equal(say(s, "c-sinir"), 0);
+  assert.equal(say(s, "c-cubuk"), 0);
 });
 
 test("cizgiSvg: aralık dışı kırpılır", () => {
   const s = cizgiSvg({ noktalar: [-50, 500] });
-  assert.equal(say(s, "nokta"), 2);
+  assert.equal(say(s, "c-nokta"), 2);
   assert.ok(!/NaN|-\d/.test(s.replace(/stroke-dasharray="[^"]*"/g, "")));
+});
+
+test("cizgiSvg: sınıflar c- önekli, sayfanın .cubuk/.etiket stiliyle çakışmaz", () => {
+  const s = cizgiSvg({ noktalar: [10], cubuk: [40, 60], sinir: 80, aralik: [20, 50] });
+  const siniflar = [...s.matchAll(/class="([^"]*)"/g)].map(m => m[1]);
+  assert.ok(siniflar.length > 0);
+  siniflar.forEach(c => assert.match(c, /^c-/, c));
+});
+
+test("cizgiSvg: dizi olmayan noktalar çökertmez, nokta çizilmez", () => {
+  for (const n of [5, "12", { 0: 30 }]) {
+    let s;
+    assert.doesNotThrow(() => { s = cizgiSvg({ noktalar: n }); }, String(n));
+    assert.equal(say(s, "c-nokta"), 0);
+  }
 });

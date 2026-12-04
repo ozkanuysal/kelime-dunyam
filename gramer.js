@@ -58,22 +58,22 @@
   function cizgiSvg(c) {
     if (!c) return "";
     var p = ['<svg viewBox="0 0 300 80" role="img" aria-label="zaman çizgisi" xmlns="http://www.w3.org/2000/svg">',
-      '<line class="eksen" x1="15" y1="40" x2="283" y2="40"/>',
-      '<path class="eksen-ok" d="M289 40 L281 35 L281 45 Z"/>',
-      '<line class="simdi" x1="150" y1="27" x2="150" y2="53"/>'];
+      '<line class="c-eksen" x1="15" y1="40" x2="283" y2="40"/>',
+      '<path class="c-eksen-ok" d="M289 40 L281 35 L281 45 Z"/>',
+      '<line class="c-simdi" x1="150" y1="27" x2="150" y2="53"/>'];
     var ar = ikili(c.aralik);
-    if (ar) p.push('<path class="aralik" d="M' + ar[0] + ' 22 L' + ar[0] + ' 15 L' + ar[1] + ' 15 L' + ar[1] + ' 22"/>');
+    if (ar) p.push('<path class="c-aralik" d="M' + ar[0] + ' 22 L' + ar[0] + ' 15 L' + ar[1] + ' 15 L' + ar[1] + ' 22"/>');
     var cu = ikili(c.cubuk);
-    if (cu) p.push('<rect class="cubuk" x="' + cu[0] + '" y="34" width="' + Math.max(4, Math.round((cu[1] - cu[0]) * 10) / 10) + '" height="12" rx="5"/>');
+    if (cu) p.push('<rect class="c-cubuk" x="' + cu[0] + '" y="34" width="' + Math.max(4, Math.round((cu[1] - cu[0]) * 10) / 10) + '" height="12" rx="5"/>');
     var si = sayi(c.sinir);
-    if (si !== null) p.push('<line class="sinir" x1="' + px(si) + '" y1="18" x2="' + px(si) + '" y2="58"/>');
-    (c.noktalar || []).forEach(function (n) {
+    if (si !== null) p.push('<line class="c-sinir" x1="' + px(si) + '" y1="18" x2="' + px(si) + '" y2="58"/>');
+    (Array.isArray(c.noktalar) ? c.noktalar : []).forEach(function (n) {
       var v = sayi(n);
-      if (v !== null) p.push('<circle class="nokta" cx="' + px(v) + '" cy="40" r="5"/>');
+      if (v !== null) p.push('<circle class="c-nokta" cx="' + px(v) + '" cy="40" r="5"/>');
     });
-    p.push('<text class="etiket" x="15" y="74">geçmiş</text>',
-      '<text class="etiket" x="150" y="74" text-anchor="middle">şimdi</text>',
-      '<text class="etiket" x="285" y="74" text-anchor="end">gelecek</text>', "</svg>");
+    p.push('<text class="c-etiket" x="15" y="74">geçmiş</text>',
+      '<text class="c-etiket" x="150" y="74" text-anchor="middle">şimdi</text>',
+      '<text class="c-etiket" x="285" y="74" text-anchor="end">gelecek</text>', "</svg>");
     return p.join("");
   }
 
