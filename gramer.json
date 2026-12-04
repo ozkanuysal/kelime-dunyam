@@ -324,12 +324,12 @@
     {
      "tip": "-",
      "en": "I won't be using the car tonight.",
-     "tr": "Bu akşam arabayı kullanıyor olmayacağım."
+     "tr": "Bu akşam arabayı kullanmayacağım."
     },
     {
      "tip": "?",
      "en": "Will you be staying at home on Sunday?",
-     "tr": "Pazar günü evde kalıyor olacak mısın?"
+     "tr": "Pazar günü evde mi olacaksın?"
     }
    ],
    "dikkat": "Fark: I will work at nine (dokuzda işe başlayacağım). I will be working at nine (saat dokuzda iş sürüyor olacak)."
@@ -355,7 +355,7 @@
     ]
    },
    "ozet": "",
-   "ne_zaman": "Eylem bitti ama içinde olduğun zaman dilimi **bitmedi**: bugün, bu hafta, hayatım boyunca. Ne zaman olduğu değil, olup olmadığı önemli.",
+   "ne_zaman": "Eylem çoğunlukla bitmiştir ama içinde olduğun zaman dilimi **bitmedi**: bugün, bu hafta, hayatım boyunca. Ne zaman olduğu değil, olup olmadığı önemli.",
    "kelimeler": [
     "today",
     "this week",
@@ -396,7 +396,7 @@
    "sira": 9,
    "tur": "zaman",
    "ad": "Past Perfect",
-   "tr": "Miş'li geçmiş · yapmıştım",
+   "tr": "Geçmişin geçmişi · yapmıştım",
    "formul": [
     "Özne + had + V3",
     "hadn't + V3",
@@ -590,7 +590,7 @@
      "tr": "Ayrıldığında ne zamandır orada çalışıyordun?"
     }
    ],
-   "dikkat": "Past Continuous'tan farkı: burada **süre** (for / since) söylenir."
+   "dikkat": "Past Continuous'tan farkı: eylem o andan **önce** başlamış ve o ana kadar sürmüştür. Çoğu zaman **süre** (for / since) de söylenir."
   },
   {
    "id": "g-future-perfect-continuous",
@@ -637,7 +637,7 @@
     {
      "tip": "?",
      "en": "How long will you have been studying when you graduate?",
-     "tr": "Mezun olduğunda kaç yıldır okuyor olacaksın?"
+     "tr": "Mezun olduğunda ne kadar süredir okuyor olacaksın?"
     }
    ],
    "dikkat": "Fark: will have **worked** (iş bitmiş olacak) / will have **been working** (iş hâlâ sürüyor olacak)."
@@ -776,7 +776,7 @@
    "formul": [],
    "cizgi": null,
    "ozet": "for süreyi, since başlangıç noktasını söyler.",
-   "ne_zaman": "**for** + süre: for two hours, for three years. **since** + başlangıç noktası: since Monday, since 2015, since this morning. İkisi de çoğunlukla Perfect zamanlarla gelir.",
+   "ne_zaman": "**for** + süre: for two hours, for three years. **since** + başlangıç noktası: since Monday, since 2015, since this morning. since çoğunlukla Perfect zamanlarla gelir; for başka zamanlarla da kullanılır: I lived there for two years.",
    "kelimeler": [
     "for an hour",
     "for ten years",
@@ -852,12 +852,12 @@
  "sorular": [
   {
    "id": "s-01",
-   "soru": "My father ___ the newspaper every morning.",
+   "soru": "My father ___ tea every morning.",
    "siklar": [
-    "reads",
-    "read",
-    "is read",
-    "reading"
+    "drinks",
+    "drink",
+    "is drink",
+    "drinking"
    ],
    "dogru": 0,
    "aciklama": "Her sabah olan bir alışkanlık: Present Simple. Özne he (my father) olduğu için fiile -s gelir.",
@@ -969,7 +969,7 @@
   },
   {
    "id": "s-10",
-   "soru": "I ___ this book by the end of the week.",
+   "soru": "I ___ this book by the end of next week.",
    "siklar": [
     "will have read",
     "have read",
@@ -977,7 +977,7 @@
     "am reading"
    ],
    "dogru": 0,
-   "aciklama": "Gelecekteki bir sınıra (hafta sonu) kadar bitmiş olacak iş: will have + V3.",
+   "aciklama": "Gelecekteki bir sınıra (gelecek haftanın sonu) kadar bitmiş olacak iş: will have + V3.",
    "kart": "g-future-perfect"
   },
   {
@@ -1042,7 +1042,7 @@
     "go"
    ],
    "dogru": 0,
-   "aciklama": "in 2019 bitmiş, belli bir zaman: Past Simple. Zaman söylenince Present Perfect kullanılmaz.",
+   "aciklama": "in 2019 bitmiş, belli bir zaman: Past Simple. Bitmiş bir zaman söylenince Present Perfect kullanılmaz.",
    "kart": "g-past-mi-perfect-mi"
   },
   {
