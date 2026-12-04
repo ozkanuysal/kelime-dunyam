@@ -60,3 +60,33 @@ test("kartlar: kural kartında ön yüz özeti dolu", () => {
 test("kartlar: metinlerde < yok", () => {
   assert.ok(!JSON.stringify(K).includes("<"));
 });
+
+const S = veri.sorular;
+
+test("sorular: 20 soru, benzersiz kimlik", () => {
+  assert.equal(S.length, 20);
+  assert.equal(new Set(S.map(s => s.id)).size, 20);
+  S.forEach(s => assert.match(s.id, /^s-\d{2}$/));
+});
+
+test("sorular: tek boşluk, 4 benzersiz şık, geçerli doğru, açıklama", () => {
+  S.forEach(s => {
+    assert.equal(s.soru.split("___").length, 2, s.id);
+    assert.equal(s.siklar.length, 4, s.id);
+    assert.ok(s.siklar.every(doluMetin), s.id);
+    assert.equal(new Set(s.siklar).size, 4, s.id);
+    assert.ok(Number.isInteger(s.dogru) && s.dogru >= 0 && s.dogru <= 3, s.id);
+    assert.ok(doluMetin(s.aciklama), s.id);
+  });
+});
+
+test("sorular: her soru var olan karta bağlı, her zaman kartı sınanıyor", () => {
+  const kim = new Set(K.map(k => k.id));
+  S.forEach(s => assert.ok(kim.has(s.kart), s.id + " " + s.kart));
+  K.filter(k => k.tur === "zaman").forEach(k => assert.ok(S.some(s => s.kart === k.id), k.id));
+  assert.ok(S.filter(s => s.kart === "g-past-mi-perfect-mi").length >= 2);
+});
+
+test("sorular: metinlerde < yok", () => {
+  assert.ok(!JSON.stringify(S).includes("<"));
+});

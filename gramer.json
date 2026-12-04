@@ -1,286 +1,1114 @@
 {
  "kartlar": [
   {
-   "id": "g-harita", "sira": 1, "tur": "harita",
-   "ad": "Zaman haritası", "tr": "12 zaman tek tabloda",
-   "formul": [], "cizgi": null,
+   "id": "g-harita",
+   "sira": 1,
+   "tur": "harita",
+   "ad": "Zaman haritası",
+   "tr": "12 zaman tek tabloda",
+   "formul": [],
+   "cizgi": null,
    "ozet": "İngilizcedeki 12 zaman 4 satıra ve 3 sütuna sığar.",
    "ne_zaman": "Tabloyu iki soruyla oku. **Ne zaman?** Sütun söyler: Present (şimdi), Past (geçmiş), Future (gelecek). **Nasıl?** Satır söyler: Simple düz olay, Continuous süren olay (**-ing**), Perfect bitmiş olay (**V3**), Perfect Continuous bir süredir süren olay (**been + -ing**).",
    "kelimeler": [],
    "ornekler": [
-    {"tip": "+", "en": "I work every day.", "tr": "Her gün çalışırım."},
-    {"tip": "+", "en": "I am working now.", "tr": "Şu an çalışıyorum."},
-    {"tip": "+", "en": "I have worked a lot today.", "tr": "Bugün çok çalıştım."},
-    {"tip": "+", "en": "I have been working since nine.", "tr": "Dokuzdan beri çalışıyorum."}
+    {
+     "tip": "+",
+     "en": "I work every day.",
+     "tr": "Her gün çalışırım."
+    },
+    {
+     "tip": "+",
+     "en": "I am working now.",
+     "tr": "Şu an çalışıyorum."
+    },
+    {
+     "tip": "+",
+     "en": "I have worked a lot today.",
+     "tr": "Bugün çok çalıştım."
+    },
+    {
+     "tip": "+",
+     "en": "I have been working since nine.",
+     "tr": "Dokuzdan beri çalışıyorum."
+    }
    ],
    "dikkat": "V1, V2 ve V3 fiilin üç hâlidir: go, went, gone."
   },
   {
-   "id": "g-present-simple", "sira": 2, "tur": "zaman",
-   "ad": "Present Simple", "tr": "Geniş zaman · yaparım",
-   "formul": ["Özne + V1", "he / she / it + V1 + s", "don't / doesn't + V1", "Do / Does + özne + V1 ?"],
-   "cizgi": {"noktalar": [12, 26, 40, 60, 74, 88]},
+   "id": "g-present-simple",
+   "sira": 2,
+   "tur": "zaman",
+   "ad": "Present Simple",
+   "tr": "Geniş zaman · yaparım",
+   "formul": [
+    "Özne + V1",
+    "he / she / it + V1 + s",
+    "don't / doesn't + V1",
+    "Do / Does + özne + V1 ?"
+   ],
+   "cizgi": {
+    "noktalar": [
+     12,
+     26,
+     40,
+     60,
+     74,
+     88
+    ]
+   },
    "ozet": "",
    "ne_zaman": "Alışkanlıklar, hep olan şeyler ve genel gerçekler. **Ben bunu hep yaparım.**",
-   "kelimeler": ["every day", "every week", "every year", "always", "usually", "sometimes", "never"],
+   "kelimeler": [
+    "every day",
+    "every week",
+    "every year",
+    "always",
+    "usually",
+    "sometimes",
+    "never"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I drink tea every morning.", "tr": "Her sabah çay içerim."},
-    {"tip": "+", "en": "She works in a bank.", "tr": "O bir bankada çalışır."},
-    {"tip": "-", "en": "He doesn't eat meat.", "tr": "O et yemez."},
-    {"tip": "?", "en": "Do you get up early?", "tr": "Erken kalkar mısın?"}
+    {
+     "tip": "+",
+     "en": "I drink tea every morning.",
+     "tr": "Her sabah çay içerim."
+    },
+    {
+     "tip": "+",
+     "en": "She works in a bank.",
+     "tr": "O bir bankada çalışır."
+    },
+    {
+     "tip": "-",
+     "en": "He doesn't eat meat.",
+     "tr": "O et yemez."
+    },
+    {
+     "tip": "?",
+     "en": "Do you get up early?",
+     "tr": "Erken kalkar mısın?"
+    }
    ],
    "dikkat": "Olumsuz ve soruda **-s düşer**: She works → She doesn't work. Fiil yoksa **am / is / are** kullanılır: I am a doctor. I am tired."
   },
   {
-   "id": "g-past-simple", "sira": 3, "tur": "zaman",
-   "ad": "Past Simple", "tr": "Geçmiş zaman · yaptım",
-   "formul": ["Özne + V2", "didn't + V1", "Did + özne + V1 ?"],
-   "cizgi": {"noktalar": [25]},
+   "id": "g-past-simple",
+   "sira": 3,
+   "tur": "zaman",
+   "ad": "Past Simple",
+   "tr": "Geçmiş zaman · yaptım",
+   "formul": [
+    "Özne + V2",
+    "didn't + V1",
+    "Did + özne + V1 ?"
+   ],
+   "cizgi": {
+    "noktalar": [
+     25
+    ]
+   },
    "ozet": "",
    "ne_zaman": "Geçmişte, **bitmiş** bir zamanda olup bitmiş olay. Zaman bellidir: dün, geçen hafta, iki gün önce.",
-   "kelimeler": ["yesterday", "last night", "last week", "last year", "two days ago", "in 2020"],
+   "kelimeler": [
+    "yesterday",
+    "last night",
+    "last week",
+    "last year",
+    "two days ago",
+    "in 2020"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I visited my aunt last week.", "tr": "Geçen hafta teyzemi ziyaret ettim."},
-    {"tip": "+", "en": "We ate fish yesterday.", "tr": "Dün balık yedik."},
-    {"tip": "-", "en": "She didn't call me.", "tr": "O beni aramadı."},
-    {"tip": "?", "en": "Did you watch the film?", "tr": "Filmi izledin mi?"}
+    {
+     "tip": "+",
+     "en": "I visited my aunt last week.",
+     "tr": "Geçen hafta teyzemi ziyaret ettim."
+    },
+    {
+     "tip": "+",
+     "en": "We ate fish yesterday.",
+     "tr": "Dün balık yedik."
+    },
+    {
+     "tip": "-",
+     "en": "She didn't call me.",
+     "tr": "O beni aramadı."
+    },
+    {
+     "tip": "?",
+     "en": "Did you watch the film?",
+     "tr": "Filmi izledin mi?"
+    }
    ],
    "dikkat": "Olumsuz ve soruda fiil **V1'e döner**: I went → I didn't go. Did you go?"
   },
   {
-   "id": "g-future-simple", "sira": 4, "tur": "zaman",
-   "ad": "Future Simple", "tr": "Gelecek zaman · yapacağım",
-   "formul": ["Özne + will + V1", "won't + V1", "Will + özne + V1 ?"],
-   "cizgi": {"noktalar": [75]},
+   "id": "g-future-simple",
+   "sira": 4,
+   "tur": "zaman",
+   "ad": "Future Simple",
+   "tr": "Gelecek zaman · yapacağım",
+   "formul": [
+    "Özne + will + V1",
+    "won't + V1",
+    "Will + özne + V1 ?"
+   ],
+   "cizgi": {
+    "noktalar": [
+     75
+    ]
+   },
    "ozet": "",
    "ne_zaman": "Gelecekte olacak şeyler, o an verilen kararlar ve sözler.",
-   "kelimeler": ["tomorrow", "next week", "next year", "soon", "in two days"],
+   "kelimeler": [
+    "tomorrow",
+    "next week",
+    "next year",
+    "soon",
+    "in two days"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I will call you tomorrow.", "tr": "Seni yarın arayacağım."},
-    {"tip": "-", "en": "She won't come to the party.", "tr": "O partiye gelmeyecek."},
-    {"tip": "?", "en": "Will you help me?", "tr": "Bana yardım edecek misin?"},
-    {"tip": "+", "en": "Yes, I will. / No, I won't.", "tr": "Evet, edeceğim. / Hayır, etmeyeceğim."}
+    {
+     "tip": "+",
+     "en": "I will call you tomorrow.",
+     "tr": "Seni yarın arayacağım."
+    },
+    {
+     "tip": "-",
+     "en": "She won't come to the party.",
+     "tr": "O partiye gelmeyecek."
+    },
+    {
+     "tip": "?",
+     "en": "Will you help me?",
+     "tr": "Bana yardım edecek misin?"
+    },
+    {
+     "tip": "+",
+     "en": "Yes, I will. / No, I won't.",
+     "tr": "Evet, edeceğim. / Hayır, etmeyeceğim."
+    }
    ],
    "dikkat": "won't = will not. **won't** /wəʊnt/ ile **want** /wɒnt/ (istemek) farklı okunur."
   },
   {
-   "id": "g-present-continuous", "sira": 5, "tur": "zaman",
-   "ad": "Present Continuous", "tr": "Şimdiki zaman · yapıyorum",
-   "formul": ["Özne + am / is / are + V-ing", "am not / isn't / aren't + V-ing", "Am / Is / Are + özne + V-ing ?"],
-   "cizgi": {"cubuk": [42, 58]},
+   "id": "g-present-continuous",
+   "sira": 5,
+   "tur": "zaman",
+   "ad": "Present Continuous",
+   "tr": "Şimdiki zaman · yapıyorum",
+   "formul": [
+    "Özne + am / is / are + V-ing",
+    "am not / isn't / aren't + V-ing",
+    "Am / Is / Are + özne + V-ing ?"
+   ],
+   "cizgi": {
+    "cubuk": [
+     42,
+     58
+    ]
+   },
    "ozet": "",
    "ne_zaman": "Şu an, konuşurken süren eylem. İpucu: eylemi şu an **görebiliyor** musun? Görebiliyorsan -ing kullan.",
-   "kelimeler": ["now", "right now", "at the moment"],
+   "kelimeler": [
+    "now",
+    "right now",
+    "at the moment"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I am cooking now.", "tr": "Şu an yemek pişiriyorum."},
-    {"tip": "+", "en": "The children are playing in the garden.", "tr": "Çocuklar bahçede oynuyor."},
-    {"tip": "-", "en": "He isn't sleeping.", "tr": "O uyumuyor."},
-    {"tip": "?", "en": "What are you doing?", "tr": "Ne yapıyorsun?"}
+    {
+     "tip": "+",
+     "en": "I am cooking now.",
+     "tr": "Şu an yemek pişiriyorum."
+    },
+    {
+     "tip": "+",
+     "en": "The children are playing in the garden.",
+     "tr": "Çocuklar bahçede oynuyor."
+    },
+    {
+     "tip": "-",
+     "en": "He isn't sleeping.",
+     "tr": "O uyumuyor."
+    },
+    {
+     "tip": "?",
+     "en": "What are you doing?",
+     "tr": "Ne yapıyorsun?"
+    }
    ],
    "dikkat": "**Durum fiilleri** (know, like, remember…) şu an olsa bile genelde -ing almaz: I know him. (I am knowing him ✗)"
   },
   {
-   "id": "g-past-continuous", "sira": 6, "tur": "zaman",
-   "ad": "Past Continuous", "tr": "Geçmişte süren · yapıyordum",
-   "formul": ["Özne + was / were + V-ing", "wasn't / weren't + V-ing", "Was / Were + özne + V-ing ?"],
-   "cizgi": {"cubuk": [18, 34], "sinir": 26},
+   "id": "g-past-continuous",
+   "sira": 6,
+   "tur": "zaman",
+   "ad": "Past Continuous",
+   "tr": "Geçmişte süren · yapıyordum",
+   "formul": [
+    "Özne + was / were + V-ing",
+    "wasn't / weren't + V-ing",
+    "Was / Were + özne + V-ing ?"
+   ],
+   "cizgi": {
+    "cubuk": [
+     18,
+     34
+    ],
+    "sinir": 26
+   },
    "ozet": "",
    "ne_zaman": "Geçmişte belli bir anda **sürmekte olan** eylem. Çoğu zaman araya giren kısa bir olayla birlikte gelir.",
-   "kelimeler": ["at ten last night", "yesterday morning", "when", "while"],
+   "kelimeler": [
+    "at ten last night",
+    "yesterday morning",
+    "when",
+    "while"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I was reading at ten last night.", "tr": "Dün gece saat onda kitap okuyordum."},
-    {"tip": "+", "en": "They were having dinner when I arrived.", "tr": "Ben vardığımda akşam yemeği yiyorlardı."},
-    {"tip": "-", "en": "She wasn't listening.", "tr": "O dinlemiyordu."},
-    {"tip": "?", "en": "Were you sleeping when I called?", "tr": "Aradığımda uyuyor muydun?"}
+    {
+     "tip": "+",
+     "en": "I was reading at ten last night.",
+     "tr": "Dün gece saat onda kitap okuyordum."
+    },
+    {
+     "tip": "+",
+     "en": "They were having dinner when I arrived.",
+     "tr": "Ben vardığımda akşam yemeği yiyorlardı."
+    },
+    {
+     "tip": "-",
+     "en": "She wasn't listening.",
+     "tr": "O dinlemiyordu."
+    },
+    {
+     "tip": "?",
+     "en": "Were you sleeping when I called?",
+     "tr": "Aradığımda uyuyor muydun?"
+    }
    ],
    "dikkat": "I / he / she / it → **was**; you / we / they → **were**."
   },
   {
-   "id": "g-future-continuous", "sira": 7, "tur": "zaman",
-   "ad": "Future Continuous", "tr": "Gelecekte süren · yapıyor olacağım",
-   "formul": ["Özne + will be + V-ing", "won't be + V-ing", "Will + özne + be + V-ing ?"],
-   "cizgi": {"cubuk": [66, 82], "sinir": 74},
+   "id": "g-future-continuous",
+   "sira": 7,
+   "tur": "zaman",
+   "ad": "Future Continuous",
+   "tr": "Gelecekte süren · yapıyor olacağım",
+   "formul": [
+    "Özne + will be + V-ing",
+    "won't be + V-ing",
+    "Will + özne + be + V-ing ?"
+   ],
+   "cizgi": {
+    "cubuk": [
+     66,
+     82
+    ],
+    "sinir": 74
+   },
    "ozet": "",
    "ne_zaman": "Gelecekte belli bir anda eylemin **ortasında** olacaksın.",
-   "kelimeler": ["this time tomorrow", "tomorrow morning", "at six tomorrow", "this time next week"],
+   "kelimeler": [
+    "this time tomorrow",
+    "tomorrow morning",
+    "at six tomorrow",
+    "this time next week"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "This time tomorrow I will be flying to Paris.", "tr": "Yarın bu saatte Paris'e uçuyor olacağım."},
-    {"tip": "-", "en": "I won't be using the car tonight.", "tr": "Bu akşam arabayı kullanıyor olmayacağım."},
-    {"tip": "?", "en": "Will you be staying at home on Sunday?", "tr": "Pazar günü evde kalıyor olacak mısın?"}
+    {
+     "tip": "+",
+     "en": "This time tomorrow I will be flying to Paris.",
+     "tr": "Yarın bu saatte Paris'e uçuyor olacağım."
+    },
+    {
+     "tip": "-",
+     "en": "I won't be using the car tonight.",
+     "tr": "Bu akşam arabayı kullanıyor olmayacağım."
+    },
+    {
+     "tip": "?",
+     "en": "Will you be staying at home on Sunday?",
+     "tr": "Pazar günü evde kalıyor olacak mısın?"
+    }
    ],
    "dikkat": "Fark: I will work at nine (dokuzda işe başlayacağım). I will be working at nine (saat dokuzda iş sürüyor olacak)."
   },
   {
-   "id": "g-present-perfect", "sira": 8, "tur": "zaman",
-   "ad": "Present Perfect", "tr": "Yakın geçmiş · yaptım (şimdiye kadar)",
-   "formul": ["Özne + have / has + V3", "haven't / hasn't + V3", "Have / Has + özne + V3 ?"],
-   "cizgi": {"aralik": [15, 50], "noktalar": [35]},
+   "id": "g-present-perfect",
+   "sira": 8,
+   "tur": "zaman",
+   "ad": "Present Perfect",
+   "tr": "Yakın geçmiş · yaptım (şimdiye kadar)",
+   "formul": [
+    "Özne + have / has + V3",
+    "haven't / hasn't + V3",
+    "Have / Has + özne + V3 ?"
+   ],
+   "cizgi": {
+    "aralik": [
+     15,
+     50
+    ],
+    "noktalar": [
+     35
+    ]
+   },
    "ozet": "",
    "ne_zaman": "Eylem bitti ama içinde olduğun zaman dilimi **bitmedi**: bugün, bu hafta, hayatım boyunca. Ne zaman olduğu değil, olup olmadığı önemli.",
-   "kelimeler": ["today", "this week", "this year", "ever", "never", "already", "just", "yet", "lately"],
+   "kelimeler": [
+    "today",
+    "this week",
+    "this year",
+    "ever",
+    "never",
+    "already",
+    "just",
+    "yet",
+    "lately"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I have already eaten.", "tr": "Ben zaten yedim."},
-    {"tip": "+", "en": "She has visited Rome three times.", "tr": "O Roma'yı üç kez ziyaret etti."},
-    {"tip": "-", "en": "We haven't finished yet.", "tr": "Henüz bitirmedik."},
-    {"tip": "?", "en": "Have you ever seen snow?", "tr": "Hiç kar gördün mü?"}
+    {
+     "tip": "+",
+     "en": "I have already eaten.",
+     "tr": "Ben zaten yedim."
+    },
+    {
+     "tip": "+",
+     "en": "She has visited Rome three times.",
+     "tr": "O Roma'yı üç kez ziyaret etti."
+    },
+    {
+     "tip": "-",
+     "en": "We haven't finished yet.",
+     "tr": "Henüz bitirmedik."
+    },
+    {
+     "tip": "?",
+     "en": "Have you ever seen snow?",
+     "tr": "Hiç kar gördün mü?"
+    }
    ],
    "dikkat": "I / you / we / they → **have**; he / she / it → **has**. İngiliz İngilizcesinde **I have just seen him** denir; **I just saw him** daha çok Amerikan kullanımıdır."
   },
   {
-   "id": "g-past-perfect", "sira": 9, "tur": "zaman",
-   "ad": "Past Perfect", "tr": "Miş'li geçmiş · yapmıştım",
-   "formul": ["Özne + had + V3", "hadn't + V3", "Had + özne + V3 ?"],
-   "cizgi": {"noktalar": [15], "sinir": 32},
+   "id": "g-past-perfect",
+   "sira": 9,
+   "tur": "zaman",
+   "ad": "Past Perfect",
+   "tr": "Miş'li geçmiş · yapmıştım",
+   "formul": [
+    "Özne + had + V3",
+    "hadn't + V3",
+    "Had + özne + V3 ?"
+   ],
+   "cizgi": {
+    "noktalar": [
+     15
+    ],
+    "sinir": 32
+   },
    "ozet": "",
    "ne_zaman": "Geçmişteki başka bir olaydan ya da andan **önce** olanı anlatır. O sonraki olay cümlede ya da konuşmada bulunur.",
-   "kelimeler": ["by the time", "before", "when", "by then", "by"],
+   "kelimeler": [
+    "by the time",
+    "before",
+    "when",
+    "by then",
+    "by"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "When I got to the station, the train had left.", "tr": "İstasyona vardığımda tren gitmişti."},
-    {"tip": "+", "en": "By ten o'clock we had finished dinner.", "tr": "Saat ona kadar akşam yemeğini bitirmiştik."},
-    {"tip": "-", "en": "I hadn't seen the film before.", "tr": "Filmi daha önce görmemiştim."},
-    {"tip": "?", "en": "Had you eaten before the meeting?", "tr": "Toplantıdan önce yemek yemiş miydin?"}
+    {
+     "tip": "+",
+     "en": "When I got to the station, the train had left.",
+     "tr": "İstasyona vardığımda tren gitmişti."
+    },
+    {
+     "tip": "+",
+     "en": "By ten o'clock we had finished dinner.",
+     "tr": "Saat ona kadar akşam yemeğini bitirmiştik."
+    },
+    {
+     "tip": "-",
+     "en": "I hadn't seen the film before.",
+     "tr": "Filmi daha önce görmemiştim."
+    },
+    {
+     "tip": "?",
+     "en": "Had you eaten before the meeting?",
+     "tr": "Toplantıdan önce yemek yemiş miydin?"
+    }
    ],
    "dikkat": "Önce olan **had + V3**, sonra olan **V2**: She had cooked dinner when he came home."
   },
   {
-   "id": "g-future-perfect", "sira": 10, "tur": "zaman",
-   "ad": "Future Perfect", "tr": "Gelecekte bitmiş · yapmış olacağım",
-   "formul": ["Özne + will have + V3", "won't have + V3", "Will + özne + have + V3 ?"],
-   "cizgi": {"noktalar": [62], "sinir": 80},
+   "id": "g-future-perfect",
+   "sira": 10,
+   "tur": "zaman",
+   "ad": "Future Perfect",
+   "tr": "Gelecekte bitmiş · yapmış olacağım",
+   "formul": [
+    "Özne + will have + V3",
+    "won't have + V3",
+    "Will + özne + have + V3 ?"
+   ],
+   "cizgi": {
+    "noktalar": [
+     62
+    ],
+    "sinir": 80
+   },
    "ozet": "",
    "ne_zaman": "Gelecekteki bir ana kadar **bitmiş** olacak eylem.",
-   "kelimeler": ["by Friday", "by next year", "by then", "by the time", "before"],
+   "kelimeler": [
+    "by Friday",
+    "by next year",
+    "by then",
+    "by the time",
+    "before"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I will have finished the report by Monday.", "tr": "Pazartesiye kadar raporu bitirmiş olacağım."},
-    {"tip": "+", "en": "By the time you wake up, I will have left.", "tr": "Sen uyanana kadar ben çıkmış olacağım."},
-    {"tip": "-", "en": "They won't have arrived by six.", "tr": "Saat altıya kadar varmış olmayacaklar."},
-    {"tip": "?", "en": "Will you have done your homework by dinner?", "tr": "Akşam yemeğine kadar ödevini yapmış olacak mısın?"}
+    {
+     "tip": "+",
+     "en": "I will have finished the report by Monday.",
+     "tr": "Pazartesiye kadar raporu bitirmiş olacağım."
+    },
+    {
+     "tip": "+",
+     "en": "By the time you wake up, I will have left.",
+     "tr": "Sen uyanana kadar ben çıkmış olacağım."
+    },
+    {
+     "tip": "-",
+     "en": "They won't have arrived by six.",
+     "tr": "Saat altıya kadar varmış olmayacaklar."
+    },
+    {
+     "tip": "?",
+     "en": "Will you have done your homework by dinner?",
+     "tr": "Akşam yemeğine kadar ödevini yapmış olacak mısın?"
+    }
    ],
    "dikkat": "by the time'dan sonra **will gelmez**, Present Simple gelir: by the time you **come**. Fark: will have worked (bitmiş olacak) / will have been working (hâlâ sürüyor olacak)."
   },
   {
-   "id": "g-present-perfect-continuous", "sira": 11, "tur": "zaman",
-   "ad": "Present Perfect Continuous", "tr": "Süregelen · -dır yapıyorum",
-   "formul": ["Özne + have / has been + V-ing", "haven't / hasn't been + V-ing", "Have / Has + özne + been + V-ing ?"],
-   "cizgi": {"cubuk": [20, 50]},
+   "id": "g-present-perfect-continuous",
+   "sira": 11,
+   "tur": "zaman",
+   "ad": "Present Perfect Continuous",
+   "tr": "Süregelen · -dır yapıyorum",
+   "formul": [
+    "Özne + have / has been + V-ing",
+    "haven't / hasn't been + V-ing",
+    "Have / Has + özne + been + V-ing ?"
+   ],
+   "cizgi": {
+    "cubuk": [
+     20,
+     50
+    ]
+   },
    "ozet": "",
    "ne_zaman": "Geçmişte başladı, **hâlâ sürüyor**. Ne kadar süredir sürdüğünü söyler.",
-   "kelimeler": ["for two hours", "since Monday", "since 2020", "all day", "how long"],
+   "kelimeler": [
+    "for two hours",
+    "since Monday",
+    "since 2020",
+    "all day",
+    "how long"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I have been learning English for six months.", "tr": "Altı aydır İngilizce öğreniyorum."},
-    {"tip": "+", "en": "It has been raining since the morning.", "tr": "Sabahtan beri yağmur yağıyor."},
-    {"tip": "-", "en": "She hasn't been feeling well lately.", "tr": "Son zamanlarda kendini iyi hissetmiyor."},
-    {"tip": "?", "en": "How long have you been waiting?", "tr": "Ne zamandır bekliyorsun?"}
+    {
+     "tip": "+",
+     "en": "I have been learning English for six months.",
+     "tr": "Altı aydır İngilizce öğreniyorum."
+    },
+    {
+     "tip": "+",
+     "en": "It has been raining since the morning.",
+     "tr": "Sabahtan beri yağmur yağıyor."
+    },
+    {
+     "tip": "-",
+     "en": "She hasn't been feeling well lately.",
+     "tr": "Son zamanlarda kendini iyi hissetmiyor."
+    },
+    {
+     "tip": "?",
+     "en": "How long have you been waiting?",
+     "tr": "Ne zamandır bekliyorsun?"
+    }
    ],
    "dikkat": "Bir şeyi bir süredir **yapmıyorsan** çoğu zaman haven't + V3 daha doğaldır: I haven't seen her for two years. (İki yıldır onu görmüyorum.)"
   },
   {
-   "id": "g-past-perfect-continuous", "sira": 12, "tur": "zaman",
-   "ad": "Past Perfect Continuous", "tr": "Geçmişte süregelen · -dır yapıyordum",
-   "formul": ["Özne + had been + V-ing", "hadn't been + V-ing", "Had + özne + been + V-ing ?"],
-   "cizgi": {"cubuk": [8, 32], "sinir": 32},
+   "id": "g-past-perfect-continuous",
+   "sira": 12,
+   "tur": "zaman",
+   "ad": "Past Perfect Continuous",
+   "tr": "Geçmişte süregelen · -dır yapıyordum",
+   "formul": [
+    "Özne + had been + V-ing",
+    "hadn't been + V-ing",
+    "Had + özne + been + V-ing ?"
+   ],
+   "cizgi": {
+    "cubuk": [
+     8,
+     32
+    ],
+    "sinir": 32
+   },
    "ozet": "",
    "ne_zaman": "Geçmişteki bir ana kadar eylemin **ne süredir** sürdüğünü anlatır.",
-   "kelimeler": ["for", "since", "when", "by the time", "before"],
+   "kelimeler": [
+    "for",
+    "since",
+    "when",
+    "by the time",
+    "before"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "When I met him, he had been living in Izmir for five years.", "tr": "Onunla tanıştığımda beş yıldır İzmir'de yaşıyordu."},
-    {"tip": "+", "en": "Her eyes were red because she had been crying.", "tr": "Gözleri kırmızıydı, çünkü bir süredir ağlıyordu."},
-    {"tip": "-", "en": "He hadn't been sleeping well before the exam.", "tr": "Sınavdan önce bir süredir iyi uyumuyordu."},
-    {"tip": "?", "en": "How long had you been working there when you left?", "tr": "Ayrıldığında ne zamandır orada çalışıyordun?"}
+    {
+     "tip": "+",
+     "en": "When I met him, he had been living in Izmir for five years.",
+     "tr": "Onunla tanıştığımda beş yıldır İzmir'de yaşıyordu."
+    },
+    {
+     "tip": "+",
+     "en": "Her eyes were red because she had been crying.",
+     "tr": "Gözleri kırmızıydı, çünkü bir süredir ağlıyordu."
+    },
+    {
+     "tip": "-",
+     "en": "He hadn't been sleeping well before the exam.",
+     "tr": "Sınavdan önce bir süredir iyi uyumuyordu."
+    },
+    {
+     "tip": "?",
+     "en": "How long had you been working there when you left?",
+     "tr": "Ayrıldığında ne zamandır orada çalışıyordun?"
+    }
    ],
    "dikkat": "Past Continuous'tan farkı: burada **süre** (for / since) söylenir."
   },
   {
-   "id": "g-future-perfect-continuous", "sira": 13, "tur": "zaman",
-   "ad": "Future Perfect Continuous", "tr": "Gelecekte süregelen · -dır yapıyor olacağım",
-   "formul": ["Özne + will have been + V-ing", "won't have been + V-ing", "Will + özne + have been + V-ing ?"],
-   "cizgi": {"cubuk": [45, 80], "sinir": 80},
+   "id": "g-future-perfect-continuous",
+   "sira": 13,
+   "tur": "zaman",
+   "ad": "Future Perfect Continuous",
+   "tr": "Gelecekte süregelen · -dır yapıyor olacağım",
+   "formul": [
+    "Özne + will have been + V-ing",
+    "won't have been + V-ing",
+    "Will + özne + have been + V-ing ?"
+   ],
+   "cizgi": {
+    "cubuk": [
+     45,
+     80
+    ],
+    "sinir": 80
+   },
    "ozet": "",
    "ne_zaman": "Gelecekteki bir ana gelindiğinde eylemin **ne süredir** sürüyor olacağını anlatır.",
-   "kelimeler": ["for", "by the time", "by next month", "when"],
+   "kelimeler": [
+    "for",
+    "by the time",
+    "by next month",
+    "when"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "Next month we will have been living in this house for two years.", "tr": "Gelecek ay iki yıldır bu evde yaşıyor olacağız."},
-    {"tip": "+", "en": "When you arrive, I will have been cooking for three hours.", "tr": "Sen geldiğinde üç saattir yemek pişiriyor olacağım."},
-    {"tip": "-", "en": "In March, she won't have been teaching for a full year.", "tr": "Mart ayında öğretmenliğinin üzerinden daha tam bir yıl geçmemiş olacak."},
-    {"tip": "?", "en": "How long will you have been studying when you graduate?", "tr": "Mezun olduğunda kaç yıldır okuyor olacaksın?"}
+    {
+     "tip": "+",
+     "en": "Next month we will have been living in this house for two years.",
+     "tr": "Gelecek ay iki yıldır bu evde yaşıyor olacağız."
+    },
+    {
+     "tip": "+",
+     "en": "When you arrive, I will have been cooking for three hours.",
+     "tr": "Sen geldiğinde üç saattir yemek pişiriyor olacağım."
+    },
+    {
+     "tip": "-",
+     "en": "In March, she won't have been teaching for a full year.",
+     "tr": "Mart ayında öğretmenliğinin üzerinden daha tam bir yıl geçmemiş olacak."
+    },
+    {
+     "tip": "?",
+     "en": "How long will you have been studying when you graduate?",
+     "tr": "Mezun olduğunda kaç yıldır okuyor olacaksın?"
+    }
    ],
    "dikkat": "Fark: will have **worked** (iş bitmiş olacak) / will have **been working** (iş hâlâ sürüyor olacak)."
   },
   {
-   "id": "g-durum-fiilleri", "sira": 14, "tur": "kural",
-   "ad": "Durum fiilleri", "tr": "state verbs",
-   "formul": [], "cizgi": null,
+   "id": "g-durum-fiilleri",
+   "sira": 14,
+   "tur": "kural",
+   "ad": "Durum fiilleri",
+   "tr": "state verbs",
+   "formul": [],
+   "cizgi": null,
    "ozet": "Bazı fiiller şu an olsa bile genelde -ing almaz.",
    "ne_zaman": "Bir eylemi yapılırken **gözle görebiliyorsan** -ing alır: Tom is playing football. Bilmek, hatırlamak, inanmak gibi **durumlar** görülmez; bunlar şu an için de geniş zamanla söylenir.",
-   "kelimeler": ["know", "remember", "believe", "understand", "want", "like", "need", "love"],
+   "kelimeler": [
+    "know",
+    "remember",
+    "believe",
+    "understand",
+    "want",
+    "like",
+    "need",
+    "love"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I remember you now.", "tr": "Seni şimdi hatırlıyorum."},
-    {"tip": "+", "en": "I believe you.", "tr": "Sana inanıyorum."},
-    {"tip": "-", "en": "I don't understand this question.", "tr": "Bu soruyu anlamıyorum."},
-    {"tip": "?", "en": "Do you know the answer?", "tr": "Cevabı biliyor musun?"}
+    {
+     "tip": "+",
+     "en": "I remember you now.",
+     "tr": "Seni şimdi hatırlıyorum."
+    },
+    {
+     "tip": "+",
+     "en": "I believe you.",
+     "tr": "Sana inanıyorum."
+    },
+    {
+     "tip": "-",
+     "en": "I don't understand this question.",
+     "tr": "Bu soruyu anlamıyorum."
+    },
+    {
+     "tip": "?",
+     "en": "Do you know the answer?",
+     "tr": "Cevabı biliyor musun?"
+    }
    ],
    "dikkat": "Söz verirken de geniş zaman kullanılır: **I promise** I will come. (Söz veriyorum, geleceğim.)"
   },
   {
-   "id": "g-past-mi-perfect-mi", "sira": 15, "tur": "kural",
-   "ad": "Past Simple mi, Present Perfect mi?", "tr": "iki ayrı 'yaptım'",
-   "formul": [], "cizgi": null,
+   "id": "g-past-mi-perfect-mi",
+   "sira": 15,
+   "tur": "kural",
+   "ad": "Past Simple mi, Present Perfect mi?",
+   "tr": "iki ayrı 'yaptım'",
+   "formul": [],
+   "cizgi": null,
    "ozet": "İkisi de 'yaptım' demek. Fark, zaman diliminin bitip bitmediğinde.",
    "ne_zaman": "Zaman dilimi **bitti** mi (yesterday, last week, two hours ago)? → **Past Simple**. Zaman dilimi **sürüyor** mu (today, this week, in my life)? → **Present Perfect**. Ne zaman olduğunu söylüyorsan Past Simple kullan.",
-   "kelimeler": ["yesterday ↔ today", "last week ↔ this week", "two hours ago ↔ just", "in 2019 ↔ ever"],
+   "kelimeler": [
+    "yesterday ↔ today",
+    "last week ↔ this week",
+    "two hours ago ↔ just",
+    "in 2019 ↔ ever"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I saw her yesterday.", "tr": "Onu dün gördüm."},
-    {"tip": "+", "en": "I have seen her today.", "tr": "Onu bugün gördüm."},
-    {"tip": "-", "en": "I didn't go out last night.", "tr": "Dün gece dışarı çıkmadım."},
-    {"tip": "?", "en": "Have you ever been to Italy?", "tr": "Hiç İtalya'ya gittin mi?"}
+    {
+     "tip": "+",
+     "en": "I saw her yesterday.",
+     "tr": "Onu dün gördüm."
+    },
+    {
+     "tip": "+",
+     "en": "I have seen her today.",
+     "tr": "Onu bugün gördüm."
+    },
+    {
+     "tip": "-",
+     "en": "I didn't go out last night.",
+     "tr": "Dün gece dışarı çıkmadım."
+    },
+    {
+     "tip": "?",
+     "en": "Have you ever been to Italy?",
+     "tr": "Hiç İtalya'ya gittin mi?"
+    }
    ],
    "dikkat": "Hayat deneyimini sorarken **Have you ever…?** kullanılır."
   },
   {
-   "id": "g-zaman-siniri", "sira": 16, "tur": "kural",
-   "ad": "Zaman sınırı", "tr": "by, by the time, before",
-   "formul": [], "cizgi": null,
+   "id": "g-zaman-siniri",
+   "sira": 16,
+   "tur": "kural",
+   "ad": "Zaman sınırı",
+   "tr": "by, by the time, before",
+   "formul": [],
+   "cizgi": null,
    "ozet": "Perfect zamanlar bir sınıra kadar olanı anlatır; sınırı bu sözcükler kurar.",
    "ne_zaman": "**by** + kelime: by Friday (cumaya kadar). **by the time** + cümle: by the time you come (sen gelene kadar). **before** (önce), **when** (-dığında), **by then** (o zamana kadar).",
-   "kelimeler": ["by", "by the time", "before", "when", "by then"],
+   "kelimeler": [
+    "by",
+    "by the time",
+    "before",
+    "when",
+    "by then"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "By the time we got home, it had stopped raining.", "tr": "Eve vardığımızda yağmur dinmişti."},
-    {"tip": "+", "en": "By the time you get home, I will have cooked dinner.", "tr": "Sen eve gelene kadar akşam yemeğini pişirmiş olacağım."},
-    {"tip": "-", "en": "I hadn't finished by then.", "tr": "O zamana kadar bitirmemiştim."},
-    {"tip": "?", "en": "Will they have left by noon?", "tr": "Öğlene kadar gitmiş olacaklar mı?"}
+    {
+     "tip": "+",
+     "en": "By the time we got home, it had stopped raining.",
+     "tr": "Eve vardığımızda yağmur dinmişti."
+    },
+    {
+     "tip": "+",
+     "en": "By the time you get home, I will have cooked dinner.",
+     "tr": "Sen eve gelene kadar akşam yemeğini pişirmiş olacağım."
+    },
+    {
+     "tip": "-",
+     "en": "I hadn't finished by then.",
+     "tr": "O zamana kadar bitirmemiştim."
+    },
+    {
+     "tip": "?",
+     "en": "Will they have left by noon?",
+     "tr": "Öğlene kadar gitmiş olacaklar mı?"
+    }
    ],
    "dikkat": "Geçmişte sınır **Past Simple** ile kurulur (by the time you came → had + V3). Gelecekte **Present Simple** ile kurulur (by the time you come → will have + V3)."
   },
   {
-   "id": "g-for-since", "sira": 17, "tur": "kural",
-   "ad": "for ve since", "tr": "-dır / -den beri",
-   "formul": [], "cizgi": null,
+   "id": "g-for-since",
+   "sira": 17,
+   "tur": "kural",
+   "ad": "for ve since",
+   "tr": "-dır / -den beri",
+   "formul": [],
+   "cizgi": null,
    "ozet": "for süreyi, since başlangıç noktasını söyler.",
    "ne_zaman": "**for** + süre: for two hours, for three years. **since** + başlangıç noktası: since Monday, since 2015, since this morning. İkisi de çoğunlukla Perfect zamanlarla gelir.",
-   "kelimeler": ["for an hour", "for ten years", "since Monday", "since 2015", "since I was a child"],
+   "kelimeler": [
+    "for an hour",
+    "for ten years",
+    "since Monday",
+    "since 2015",
+    "since I was a child"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I have lived here for ten years.", "tr": "On yıldır burada yaşıyorum."},
-    {"tip": "+", "en": "I have lived here since 2015.", "tr": "2015'ten beri burada yaşıyorum."},
-    {"tip": "-", "en": "We haven't spoken since the party.", "tr": "Partiden beri konuşmadık."},
-    {"tip": "?", "en": "How long have you known him?", "tr": "Onu ne zamandır tanıyorsun?"}
+    {
+     "tip": "+",
+     "en": "I have lived here for ten years.",
+     "tr": "On yıldır burada yaşıyorum."
+    },
+    {
+     "tip": "+",
+     "en": "I have lived here since 2015.",
+     "tr": "2015'ten beri burada yaşıyorum."
+    },
+    {
+     "tip": "-",
+     "en": "We haven't spoken since the party.",
+     "tr": "Partiden beri konuşmadık."
+    },
+    {
+     "tip": "?",
+     "en": "How long have you known him?",
+     "tr": "Onu ne zamandır tanıyorsun?"
+    }
    ],
    "dikkat": "since 'sins' diye okunur /sɪns/; science (bilim) ile karıştırma."
   },
   {
-   "id": "g-want-wont", "sira": 18, "tur": "kural",
-   "ad": "want ve won't", "tr": "istemek / -mayacak",
-   "formul": [], "cizgi": null,
+   "id": "g-want-wont",
+   "sira": 18,
+   "tur": "kural",
+   "ad": "want ve won't",
+   "tr": "istemek / -mayacak",
+   "formul": [],
+   "cizgi": null,
    "ozet": "Yazılışları benzer, anlamları ve okunuşları farklı.",
    "ne_zaman": "**want** /wɒnt/ = istemek: I want tea. **won't** /wəʊnt/ = will not: I won't go. İngiliz İngilizcesinde won't'taki ses 'ou' gibi çıkar.",
-   "kelimeler": ["want /wɒnt/", "won't /wəʊnt/", "wasn't /ˈwɒz.ənt/", "weren't /wɜːnt/"],
+   "kelimeler": [
+    "want /wɒnt/",
+    "won't /wəʊnt/",
+    "wasn't /ˈwɒz.ənt/",
+    "weren't /wɜːnt/"
+   ],
    "ornekler": [
-    {"tip": "+", "en": "I want a glass of water.", "tr": "Bir bardak su istiyorum."},
-    {"tip": "-", "en": "I won't be late.", "tr": "Geç kalmayacağım."},
-    {"tip": "-", "en": "She doesn't want to go.", "tr": "O gitmek istemiyor."},
-    {"tip": "?", "en": "Do you want some cake?", "tr": "Biraz pasta ister misin?"}
+    {
+     "tip": "+",
+     "en": "I want a glass of water.",
+     "tr": "Bir bardak su istiyorum."
+    },
+    {
+     "tip": "-",
+     "en": "I won't be late.",
+     "tr": "Geç kalmayacağım."
+    },
+    {
+     "tip": "-",
+     "en": "She doesn't want to go.",
+     "tr": "O gitmek istemiyor."
+    },
+    {
+     "tip": "?",
+     "en": "Do you want some cake?",
+     "tr": "Biraz pasta ister misin?"
+    }
    ],
    "dikkat": "I won't want = istemeyeceğim. Okurken iki kelime farklı ses vermeli."
   }
  ],
- "sorular": []
+ "sorular": [
+  {
+   "id": "s-01",
+   "soru": "My father ___ the newspaper every morning.",
+   "siklar": [
+    "reads",
+    "read",
+    "is read",
+    "reading"
+   ],
+   "dogru": 0,
+   "aciklama": "Her sabah olan bir alışkanlık: Present Simple. Özne he (my father) olduğu için fiile -s gelir.",
+   "kart": "g-present-simple"
+  },
+  {
+   "id": "s-02",
+   "soru": "Cats ___ like water.",
+   "siklar": [
+    "don't",
+    "doesn't",
+    "isn't",
+    "not"
+   ],
+   "dogru": 0,
+   "aciklama": "Genel bir gerçeğin olumsuzu: Present Simple. Özne çoğul (cats) olduğu için don't + V1.",
+   "kart": "g-present-simple"
+  },
+  {
+   "id": "s-03",
+   "soru": "I ___ my grandparents two weeks ago.",
+   "siklar": [
+    "visited",
+    "have visited",
+    "visit",
+    "was visit"
+   ],
+   "dogru": 0,
+   "aciklama": "two weeks ago bitmiş, belli bir zaman: Past Simple (V2). ago ile Present Perfect kullanılmaz.",
+   "kart": "g-past-simple"
+  },
+  {
+   "id": "s-04",
+   "soru": "Don't worry, I ___ you with your bags.",
+   "siklar": [
+    "will help",
+    "helped",
+    "am help",
+    "have helped"
+   ],
+   "dogru": 0,
+   "aciklama": "O an verilen bir söz ya da teklif: will + V1.",
+   "kart": "g-future-simple"
+  },
+  {
+   "id": "s-05",
+   "soru": "Be quiet! The baby ___.",
+   "siklar": [
+    "is sleeping",
+    "sleeps",
+    "slept",
+    "has slept"
+   ],
+   "dogru": 0,
+   "aciklama": "Şu an süren ve görülen eylem: am / is / are + V-ing.",
+   "kart": "g-present-continuous"
+  },
+  {
+   "id": "s-06",
+   "soru": "I ___ a shower when the phone rang.",
+   "siklar": [
+    "was having",
+    "am having",
+    "have had",
+    "will have"
+   ],
+   "dogru": 0,
+   "aciklama": "Geçmişte süren eylem (duş) ve araya giren kısa olay (telefon çaldı): was / were + V-ing.",
+   "kart": "g-past-continuous"
+  },
+  {
+   "id": "s-07",
+   "soru": "At eight o'clock tomorrow evening, I ___ the football match on TV.",
+   "siklar": [
+    "will be watching",
+    "was watching",
+    "have watched",
+    "watched"
+   ],
+   "dogru": 0,
+   "aciklama": "Gelecekte belli bir anda eylemin ortasında olacaksın: will be + V-ing.",
+   "kart": "g-future-continuous"
+  },
+  {
+   "id": "s-08",
+   "soru": "She ___ her homework yet.",
+   "siklar": [
+    "hasn't finished",
+    "wasn't finished",
+    "doesn't finished",
+    "isn't finish"
+   ],
+   "dogru": 0,
+   "aciklama": "yet ile henüz olmamış iş: Present Perfect olumsuz, hasn't + V3.",
+   "kart": "g-present-perfect"
+  },
+  {
+   "id": "s-09",
+   "soru": "When I got to the party, Ali ___ home.",
+   "siklar": [
+    "had already gone",
+    "has already gone",
+    "already goes",
+    "is already going"
+   ],
+   "dogru": 0,
+   "aciklama": "Ali ben varmadan önce gitti. Önce olan olay: had + V3.",
+   "kart": "g-past-perfect"
+  },
+  {
+   "id": "s-10",
+   "soru": "I ___ this book by the end of the week.",
+   "siklar": [
+    "will have read",
+    "have read",
+    "had read",
+    "am reading"
+   ],
+   "dogru": 0,
+   "aciklama": "Gelecekteki bir sınıra (hafta sonu) kadar bitmiş olacak iş: will have + V3.",
+   "kart": "g-future-perfect"
+  },
+  {
+   "id": "s-11",
+   "soru": "You look tired. ___ you been working all day?",
+   "siklar": [
+    "Have",
+    "Has",
+    "Did",
+    "Are"
+   ],
+   "dogru": 0,
+   "aciklama": "Bir süredir süren ve hâlâ etkisi görülen eylem: Have / Has + özne + been + V-ing. Özne you olduğu için Have.",
+   "kart": "g-present-perfect-continuous"
+  },
+  {
+   "id": "s-12",
+   "soru": "She was tired because she ___ in the garden all afternoon.",
+   "siklar": [
+    "had been working",
+    "has been working",
+    "works",
+    "will have worked"
+   ],
+   "dogru": 0,
+   "aciklama": "Geçmişteki bir ana (yorgundu) kadar bir süredir süren eylem: had been + V-ing.",
+   "kart": "g-past-perfect-continuous"
+  },
+  {
+   "id": "s-13",
+   "soru": "When the film ends, we ___ for three hours.",
+   "siklar": [
+    "will have been watching",
+    "have been watching",
+    "had been watching",
+    "are watching"
+   ],
+   "dogru": 0,
+   "aciklama": "Gelecekteki bir anda (film bitince) eylemin ne süredir sürdüğü: will have been + V-ing.",
+   "kart": "g-future-perfect-continuous"
+  },
+  {
+   "id": "s-14",
+   "soru": "I ___ what you mean.",
+   "siklar": [
+    "understand",
+    "am understanding",
+    "understanding",
+    "am understand"
+   ],
+   "dogru": 0,
+   "aciklama": "understand bir durum fiilidir. Şu an için de geniş zaman kullanılır: I understand.",
+   "kart": "g-durum-fiilleri"
+  },
+  {
+   "id": "s-15",
+   "soru": "I ___ to Paris in 2019.",
+   "siklar": [
+    "went",
+    "have gone",
+    "have been",
+    "go"
+   ],
+   "dogru": 0,
+   "aciklama": "in 2019 bitmiş, belli bir zaman: Past Simple. Zaman söylenince Present Perfect kullanılmaz.",
+   "kart": "g-past-mi-perfect-mi"
+  },
+  {
+   "id": "s-16",
+   "soru": "___ you ever eaten Japanese food?",
+   "siklar": [
+    "Have",
+    "Did",
+    "Do",
+    "Were"
+   ],
+   "dogru": 0,
+   "aciklama": "ever ile hayat deneyimi soruluyor ve fiil V3 (eaten): Have you ever…?",
+   "kart": "g-past-mi-perfect-mi"
+  },
+  {
+   "id": "s-17",
+   "soru": "By the time we arrived, the shop ___.",
+   "siklar": [
+    "had closed",
+    "has closed",
+    "closes",
+    "will close"
+   ],
+   "dogru": 0,
+   "aciklama": "Sınır geçmişte (by the time we arrived, Past Simple). Ondan önce olan: had + V3.",
+   "kart": "g-zaman-siniri"
+  },
+  {
+   "id": "s-18",
+   "soru": "I have known her ___ we were children.",
+   "siklar": [
+    "since",
+    "for",
+    "ago",
+    "from"
+   ],
+   "dogru": 0,
+   "aciklama": "Başlangıç noktası (çocukluğumuz) söyleniyor: since.",
+   "kart": "g-for-since"
+  },
+  {
+   "id": "s-19",
+   "soru": "They have been married ___ fifteen years.",
+   "siklar": [
+    "for",
+    "since",
+    "ago",
+    "during"
+   ],
+   "dogru": 0,
+   "aciklama": "Süre (on beş yıl) söyleniyor: for.",
+   "kart": "g-for-since"
+  },
+  {
+   "id": "s-20",
+   "soru": "By six o'clock, I ___ all my emails, so I can go out then.",
+   "siklar": [
+    "will have answered",
+    "will have been answering",
+    "am answering",
+    "answered"
+   ],
+   "dogru": 0,
+   "aciklama": "İş saat altıda bitmiş olacak, sonra dışarı çıkılabilir: will have + V3. İş hâlâ sürüyor olsaydı will have been + V-ing olurdu.",
+   "kart": "g-future-perfect"
+  }
+ ]
 }
